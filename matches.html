@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Smart Matches</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="card">
+<h1>Smart Skill Matches</h1>
+
+<div th:if="${#lists.isEmpty(users)}">
+<p>No match found</p>
+</div>
+
+<div th:each="user : ${users}">
+<h3 th:text="${user.name}"></h3>
+<p>Email: <span th:text="${user.email}"></span></p>
+<p>Teaches: <span th:text="${user.teachSkill}"></span></p>
+<p>Learns: <span th:text="${user.learnSkill}"></span></p>
+<hr>
+</div>
+
+</div>
+
+</body>
+</html>
